@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Part 2 - Eileen Gu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #e8f4f8;
+    --deep: #0a1628;
+    --gold: #c9933a;
+    --snow: #f5f9fc;
+    --steel: #2c4a6e;
+    --accent: #d4472a;
+    --muted: #6b8299;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Source Serif 4', serif;
+    color: var(--snow);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* animated snow background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(44,74,110,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,147,58,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0d2040 50%, #0a1628 100%);
+    z-index: -1;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,147,58,0.4);
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: -1px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Cue Card */
+  .cue-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cue-card::before {
+    content: 'TASK CARD';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  .cue-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .cue-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(245,249,252,0.85);
+    margin-bottom: 12px;
+  }
+
+  .cue-points {
+    list-style: none;
+    margin: 16px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cue-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    color: rgba(245,249,252,0.75);
+    line-height: 1.5;
+  }
+
+  .cue-points li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 8px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Section blocks */
+  .section {
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.3s; }
+  .section:nth-child(3) { animation-delay: 0.4s; }
+  .section:nth-child(4) { animation-delay: 0.5s; }
+  .section:nth-child(5) { animation-delay: 0.6s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    color: var(--deep);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .section-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #fff;
+    font-style: italic;
+  }
+
+  .speech-block {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    line-height: 1.85;
+    font-size: 15px;
+    color: rgba(245,249,252,0.9);
+  }
+
+  .speech-block .zh {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* Highlight phrases */
+  mark {
+    background: rgba(201,147,58,0.2);
+    color: #f0c060;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-style: normal;
+  }
+
+  /* Vocab box */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .vocab-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .vocab-en {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .vocab-zh {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Switch table */
+  .switch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .switch-table th {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .switch-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .switch-table tr:last-child td { border-bottom: none; }
+
+  .switch-table td:first-child {
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--gold);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .switch-table td:nth-child(2) {
+    color: rgba(245,249,252,0.6);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+  }
+
+  .switch-table td:nth-child(3) {
+    font-style: italic;
+    color: rgba(245,249,252,0.85);
+  }
+
+  /* Timer bar */
+  .timer-bar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .timer-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .timer-text {
+    flex: 1;
+  }
+
+  .timer-text strong {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    color: #fff;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .timer-track {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    border-radius: 2px;
+    animation: fillBar 2s 1s ease both;
+  }
+
+  @keyframes fillBar {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,147,58,0.3), transparent);
+    margin: 32px 0;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+    .switch-table td:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">IELTS Speaking · Part 2 · 串题备考</div>
+    <h1>Describe <em>Eileen Gu</em></h1>
+    <p class="subtitle">谷爱凌 · 全题通用范文 · 约2分钟</p>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer-bar">
+    <div class="timer-icon">⏱</div>
+    <div class="timer-text">
+      <strong>备考提示：准备时间 1 分钟 → 作答时间 1~2 分钟</strong>
+      <div class="timer-track"><div class="timer-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Cue Card -->
+  <div class="cue-card">
+    <h2>Task Card</h2>
+    <p>Describe an athlete you admire. / Describe a creative person you know about. / Describe someone who is good at planning.</p>
+    <ul class="cue-points">
+      <li>Who this person is</li>
+      <li>How you first knew about them</li>
+      <li>What they have achieved</li>
+      <li>And explain why you admire them</li>
+    </ul>
+  </div>
+
+  <!-- Section 1: Opening -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">开场 · Who</div>
+        <div class="section-en">Introduce the person</div>
+      </div>
+    </div>
+    <div class="speech-block">
+      I'd like to talk about <mark>Eileen Gu</mark>, also known as Gu Ailing, a Chinese-American freestyle skier who <mark>took the world by storm</mark> at the 2022 Beijing Winter Olympics. She won two gold medals and one silver — a truly <mark>jaw-dropping</mark> performance that made her a household name overnight.
+      <div class="zh">我想介绍谷爱凌——一位中美混血自由式滑雪运动员，在2022年北京冬奥会上一鸣惊人，摘得两金一银，一夜成名。</div>
+    </div>
+  </div>
+
+  <!-- Section 2: How I knew -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">认识她 · How</div>
+        <div class="section-en">First encounter</div>
+      </div>
+    </div>
+    <div class="speech-block">
+      I first heard about her during the Winter Olympics when she attempted a <mark>near-impossible trick</mark> — a 1620-degree spin — that no woman had ever landed in competition before. I remember watching it live and being <mark>completely stunned</mark>. It wasn't just the skill; it was the fearlessness.
+      <div class="zh">我第一次认识她是在冬奥会期间，她尝试了一个女子竞技史上从未有人完成的1620度旋转。那种无畏令我震惊。</div>
+    </div>
+  </div>
+
+  <!-- Section 3: Achievements -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">成就 · What</div>
+        <div class="section-en">Key achievements</div>
+      </div>
+    </div>
+    <div class="speech-block">
+      What impresses me most is how <mark>well-rounded</mark> she is. On one hand, she's an elite athlete who <mark>dominated</mark> the freeski circuit from an incredibly young age. On the other hand, she scored a perfect SAT score and was admitted to Stanford University. She clearly has <mark>meticulous planning</mark> behind everything she does — managing a gruelling training schedule while <mark>keeping up with</mark> academics at the highest level requires extraordinary self-discipline and time management.
+      <div class="zh">她的全面发展最令我印象深刻——不仅是顶尖运动员，还是SAT满分、斯坦福学生。这背后需要极强的计划能力和自律。</div>
+    </div>
+  </div>
+
+  <!-- Section 4: Why admire -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">为何钦佩 · Why</div>
+        <div class="section-en">Personal reflection</div>
+      </div>
+    </div>
+    <div class="speech-block">
+      But beyond her accomplishments, what I truly admire is her <mark>creative spirit</mark>. She doesn't just follow existing routines — she invents new moves, <mark>pushes the boundaries</mark> of what's physically possible, and does it all with this effortless confidence. She also handles <mark>enormous pressure</mark> from two countries' media with grace and humility. I think she's a role model not just for young athletes, but for anyone trying to <mark>balance multiple passions</mark> at once.
+      <div class="zh">真正令我钦佩的是她的创造精神和面对压力时的优雅。她不只是追随既有套路，而是不断开创新可能——对任何想兼顾多种追求的人来说都是榜样。</div>
+    </div>
+  </div>
+
+  <!-- Section 5: Closing -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">结尾 · Close</div>
+        <div class="section-en">Wrap it up naturally</div>
+      </div>
+    </div>
+    <div class="speech-block">
+      So yeah, Eileen Gu is definitely someone I <mark>look up to</mark> — not just as an athlete, but as a person who <mark>refuses to be put in a box</mark>. She's proof that with creativity, planning, and sheer willpower, you really can <mark>have it all</mark>.
+      <div class="zh">总的来说，谷爱凌是我非常仰慕的人——她证明了只要有创造力、有规划、有意志力，你真的可以兼顾一切。</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Vocab -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">★</div>
+      <div>
+        <div class="section-title">高分词汇</div>
+        <div class="section-en">Key phrases to remember</div>
+      </div>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item">
+        <div class="vocab-en">took the world by storm</div>
+        <div class="vocab-zh">一举震惊全世界</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">jaw-dropping performance</div>
+        <div class="vocab-zh">令人叹为观止的表现</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">well-rounded</div>
+        <div class="vocab-zh">全面发展的</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">meticulous planning</div>
+        <div class="vocab-zh">一丝不苟的规划</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">pushes the boundaries</div>
+        <div class="vocab-zh">突破界限</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">refuses to be put in a box</div>
+        <div class="vocab-zh">拒绝被定义/贴标签</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">balance multiple passions</div>
+        <div class="vocab-zh">兼顾多项热爱</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">creative spirit</div>
+        <div class="vocab-zh">创新精神</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Switch table -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">↔</div>
+      <div>
+        <div class="section-title">串题切换指南</div>
+        <div class="section-en">How to pivot to other topics</div>
+      </div>
+    </div>
+    <table class="switch-table">
+      <thead>
+        <tr>
+          <th>题目</th>
+          <th>切换重点</th>
+          <th>替换开场句</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>钦佩的运动员</td>
+          <td>着重第3段成就</td>
+          <td><em>"She's the athlete I admire most..."</em></td>
+        </tr>
+        <tr>
+          <td>有创造力的人</td>
+          <td>着重第4段创造力</td>
+          <td><em>"What makes her exceptional is her creative spirit..."</em></td>
+        </tr>
+        <tr>
+          <td>擅长做计划的人</td>
+          <td>着重斯坦福+训练双线</td>
+          <td><em>"She's one of the most organized people I know of..."</em></td>
+        </tr>
+        <tr>
+          <td>机智解决问题的人</td>
+          <td>着重赛场即兴调整</td>
+          <td><em>"When her first attempt failed, she instantly adapted..."</em></td>
+        </tr>
+        <tr>
+          <td>想见的名人</td>
+          <td>加一句"I'd love to ask her..."</td>
+          <td><em>"I'd love to meet her and ask how she manages it all..."</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
